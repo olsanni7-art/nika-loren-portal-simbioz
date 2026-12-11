@@ -7,11 +7,9 @@
 - **Access:** Private (protected by PAT)
 
 ## Authentication
-- **Token:** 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
-- **Type:** Personal Access Token (Classic)
-- **Scopes:** repo (Full control of private repositories)
-- **Usage:** Used for Git over HTTPS authentication
-- **⚠️ SECURITY:** Keep this token secret! Do not share or commit to any repository.
+- **Type:** Personal Access Token (Classic) with `repo` scope
+- **Usage:** Git over HTTPS authentication for this repository
+- **⚠️ SECURITY:** Token stored securely. Generate new token at https://github.com/settings/tokens if needed
 
 ## Project Structure
 - `build_presentation.py` - Main script to generate PowerPoint presentation from Telegram export
