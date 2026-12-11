@@ -714,54 +714,6 @@
   }
 
   .hide { display: none !important; }
-
-  .series-subsection {
-    margin-bottom: 3rem;
-  }
-  .series-subsection h3 {
-    font-family: var(--font-heading);
-    font-size: 1.75rem;
-    margin-bottom: 0.75rem;
-    color: var(--text);
-  }
-  .series-subsection p {
-    color: var(--text-muted);
-    margin-bottom: 1.5rem;
-    font-size: 0.95rem;
-  }
-  .sold-badge {
-    color: #e74c3c;
-    font-size: 10px;
-    font-weight: bold;
-    background: #fff;
-    padding: 2px 5px;
-    border-radius: 3px;
-    margin-left: 5px;
-  }
-
-  .series-subsection {
-    margin-bottom: 3rem;
-  }
-  .series-subsection h3 {
-    font-family: var(--font-heading);
-    font-size: 1.75rem;
-    margin-bottom: 0.75rem;
-    color: var(--text);
-  }
-  .series-subsection p {
-    color: var(--text-muted);
-    margin-bottom: 1.5rem;
-    font-size: 0.95rem;
-  }
-  .sold-badge {
-    color: #e74c3c;
-    font-size: 10px;
-    font-weight: bold;
-    background: #fff;
-    padding: 2px 5px;
-    border-radius: 3px;
-    margin-left: 5px;
-  }
 </style>
 </head>
 <body>
@@ -805,12 +757,15 @@
     <p data-ru="Современное абстрактное искусство:acryl, коллаж, масляная пастель, смешанная техника. Серии «Портал» и «Симбиоз»." data-en="Contemporary abstract art: acrylic, collage, oil pastel, mixed media. Series «Portal» and «Symbiosis».">Современное абстрактное искусство: акрил, коллаж, масляная пастель, смешанная техника.</p>
   </div>
 
-  <!-- СЕКЦИЯ: ПОРТАЛ -->
-  <div class="series-subsection" data-series="Портал">
-    <h3 data-ru="Серия «Портал»" data-en="Series «Portal»">Серия «Портал»</h3>
-    <p data-ru="Психологические порталы и эмоциональные метаморфозы. Серия исследует моменты, когда привычное начинает трескаться, открывая путь к новому эмоциональному пространству." data-en="Psychological portals and emotional metamorphoses. The series explores moments when the familiar begins to crack, opening a path to a new emotional space.">Психологические порталы и эмоциональные метаморфозы.</p>
-    <div class="series-grid">
-<article class="card" data-series="Портал" data-img="photos/photo_8_0.jpg">
+  <div class="filters">
+    <button class="filter-btn active" data-filter="all" data-ru="Все работы" data-en="All works">Все работы</button>
+    <button class="filter-btn" data-filter="Портал" data-ru="Серия «Портал»" data-en="Series «Portal»">Серия «Портал»</button>
+    <button class="filter-btn" data-filter="Симбиоз" data-ru="Серия «Симбиоз»" data-en="Series «Symbiosis»">Серия «Симбиоз»</button>
+  </div>
+
+  <div class="series-grid">
+    <!-- Портал 1 — Пробуждение -->
+    <article class="card" data-series="Портал" data-img="photos/photo_8_0.jpg">
       <div class="card-img-wrap">
         <img class="card-img" src="photos/photo_8_0.jpg" alt="Пробуждение">
         <span class="card-tag">Серия «Портал»</span>
@@ -821,7 +776,9 @@
         <span class="card-size">40 × 40 см · акрил, масло, коллаж, масляная пастель, малярный скотч</span>
       </div>
     </article>
-<article class="card" data-series="Портал" data-img="photos/photo_9_0.jpg">
+
+    <!-- Портал 2 — Первый порог -->
+    <article class="card" data-series="Портал" data-img="photos/photo_9_0.jpg">
       <div class="card-img-wrap">
         <img class="card-img" src="photos/photo_9_0.jpg" alt="Первый порог">
         <span class="card-tag">Серия «Портал»</span>
@@ -832,7 +789,9 @@
         <span class="card-size">40 × 40 см · смешанная техника на картоне</span>
       </div>
     </article>
-<article class="card" data-series="Портал" data-img="photos/photo_12_0.jpg">
+
+    <!-- Портал 3 — Лабиринты памяти -->
+    <article class="card" data-series="Портал" data-img="photos/photo_12_0.jpg">
       <div class="card-img-wrap">
         <img class="card-img" src="photos/photo_12_0.jpg" alt="Лабиринты памяти">
         <span class="card-tag">Серия «Портал»</span>
@@ -843,7 +802,9 @@
         <span class="card-size">смешанная техника на картоне</span>
       </div>
     </article>
-<article class="card" data-series="Портал" data-img="photos/photo_14_0.jpg">
+
+    <!-- Портал 4 — Напряжённый поиск -->
+    <article class="card" data-series="Портал" data-img="photos/photo_14_0.jpg">
       <div class="card-img-wrap">
         <img class="card-img" src="photos/photo_14_0.jpg" alt="Напряжённый поиск">
         <span class="card-tag">Серия «Портал»</span>
@@ -854,7 +815,9 @@
         <span class="card-size">48 × 32,5 см · акрил, смешанная техника на холсте</span>
       </div>
     </article>
-<article class="card" data-series="Портал" data-img="photos/photo_16_0.jpg">
+
+    <!-- Портал 5 — Проход в иной мир -->
+    <article class="card" data-series="Портал" data-img="photos/photo_16_0.jpg">
       <div class="card-img-wrap">
         <img class="card-img" src="photos/photo_16_0.jpg" alt="Проход в иной мир">
         <span class="card-tag">Серия «Портал»</span>
@@ -865,15 +828,9 @@
         <span class="card-size">смешанная техника</span>
       </div>
     </article>
-    </div>
-  </div>
 
-  <!-- СЕКЦИЯ: СИМБИОЗ -->
-  <div class="series-subsection" data-series="Симбиоз">
-    <h3 data-ru="Серия «Симбиоз»" data-en="Series «Symbiosis»">Серия «Симбиоз»</h3>
-    <p data-ru="Хрупкая экосистема природы и отношений. Зелёные и синие тона отражают жизненную силу природы, а яркие цветы — надежду на восстановление." data-en="Fragile ecosystem of nature and relationships. Green and blue tones reflect the vitality of nature, while bright flowers symbolize hope for restoration.">Хрупкая экосистема природы и отношений.</p>
-    <div class="series-grid">
-<article class="card" data-series="Симбиоз" data-img="photos/photo_17_0.jpg">
+    <!-- Симбиоз 1 -->
+    <article class="card" data-series="Симбиоз" data-img="photos/photo_17_0.jpg">
       <div class="card-img-wrap">
         <img class="card-img" src="photos/photo_17_0.jpg" alt="Симбиоз">
         <span class="card-tag">Серия «Симбиоз»</span>
@@ -884,7 +841,9 @@
         <span class="card-size">62 × 42 см · акрил на бумаге</span>
       </div>
     </article>
-<article class="card" data-series="Симбиоз" data-img="photos/photo_18_0.jpg">
+
+    <!-- Симбиоз 2 -->
+    <article class="card" data-series="Симбиоз" data-img="photos/photo_18_0.jpg">
       <div class="card-img-wrap">
         <img class="card-img" src="photos/photo_18_0.jpg" alt="Симбиоз-2">
         <span class="card-tag">Серия «Симбиоз»</span>
@@ -895,7 +854,9 @@
         <span class="card-size">62 × 42 см · акрил, абстракция</span>
       </div>
     </article>
-<article class="card" data-series="Симбиоз" data-img="photos/photo_19_0.jpg">
+
+    <!-- Симбиоз 3 (хочется к небу) -->
+    <article class="card" data-series="Симбиоз" data-img="photos/photo_19_0.jpg">
       <div class="card-img-wrap">
         <img class="card-img" src="photos/photo_19_0.jpg" alt="Симбиоз-3">
         <span class="card-tag">Серия «Симбиоз»</span>
@@ -906,7 +867,9 @@
         <span class="card-size">62 × 42 см · акрил, пастель, акриловый фломастер</span>
       </div>
     </article>
-<article class="card" data-series="Симбиоз" data-img="photos/photo_23_0.jpg">
+
+    <!-- Симбиоз 6 -->
+    <article class="card" data-series="Симбиоз" data-img="photos/photo_23_0.jpg">
       <div class="card-img-wrap">
         <img class="card-img" src="photos/photo_23_0.jpg" alt="Симбиоз-6">
         <span class="card-tag">Серия «Симбиоз»</span>
@@ -917,7 +880,9 @@
         <span class="card-size">52 × 50 см · бумага, оргалит, смешанная техника</span>
       </div>
     </article>
-<article class="card" data-series="Симбиоз" data-img="photos/photo_25_0.jpg">
+
+    <!-- Симбиоз 8 -->
+    <article class="card" data-series="Симбиоз" data-img="photos/photo_25_0.jpg">
       <div class="card-img-wrap">
         <img class="card-img" src="photos/photo_25_0.jpg" alt="Симбиоз-8">
         <span class="card-tag">Серия «Симбиоз»</span>
@@ -928,7 +893,9 @@
         <span class="card-size">32,5 × 37,5 см · картон, акрил, фломастер</span>
       </div>
     </article>
-<article class="card" data-series="Симбиоз" data-img="photos/photo_26_0.jpg">
+
+    <!-- Симбиоз 9 -->
+    <article class="card" data-series="Симбиоз" data-img="photos/photo_26_0.jpg">
       <div class="card-img-wrap">
         <img class="card-img" src="photos/photo_26_0.jpg" alt="Симбиоз-9">
         <span class="card-tag">Серия «Симбиоз»</span>
@@ -939,18 +906,22 @@
         <span class="card-size">35 × 25 см · бумага, акрил, фломастер, оттиск</span>
       </div>
     </article>
-<article class="card" data-series="Симбиоз" data-img="photos/photo_27_0.jpg">
+
+    <!-- Симбиоз 10 -->
+    <article class="card" data-series="Симбиоз" data-img="photos/photo_27_0.jpg">
       <div class="card-img-wrap">
         <img class="card-img" src="photos/photo_27_0.jpg" alt="Симбиоз-10">
         <span class="card-tag">Серия «Симбиоз»</span>
       </div>
       <div class="card-info">
         <span class="card-series">Серия «Симбиоз»</span>
-        <span class="card-title">«Симбиоз-10» <span class="sold-badge">Продано</span></span>
+        <span class="card-title">«Симбиоз-10»</span>
         <span class="card-size">32,5 × 37,5 см · акрил, абстракция</span>
       </div>
     </article>
-<article class="card" data-series="Симбиоз" data-img="photos/photo_28_0.jpg">
+
+    <!-- Симбиоз 11 -->
+    <article class="card" data-series="Симбиоз" data-img="photos/photo_28_0.jpg">
       <div class="card-img-wrap">
         <img class="card-img" src="photos/photo_28_0.jpg" alt="Симбиоз-11">
         <span class="card-tag">Серия «Симбиоз»</span>
@@ -961,7 +932,6 @@
         <span class="card-size">32,5 × 37,5 см · акрил, абстракция</span>
       </div>
     </article>
-    </div>
   </div>
 </section>
 
