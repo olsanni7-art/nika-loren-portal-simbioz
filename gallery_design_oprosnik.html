@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Опросник дизайна галереи — Nika Loren</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 720px; margin: 2rem auto; padding: 0 1rem; line-height: 1.6; color: #1a1a1a; background: #ffffff; }
+  h1 { font-size: 1.6rem; margin-bottom: 0.5rem; }
+  h2 { font-size: 1.25rem; margin-top: 2rem; margin-bottom: 0.75rem; border-bottom: 1px solid #ddd; padding-bottom: 0.3rem; }
+  p.subtitle { color: #666; margin-bottom: 1.5rem; font-size: 0.95rem; }
+  .section { margin-bottom: 2rem; background: #fafafa; padding: 1.25rem; border-radius: 10px; border: 1px solid #eee; }
+  label { display: block; margin: 0.6rem 0 0.25rem; font-weight: 600; font-size: 0.95rem; }
+  input[type="text"], textarea, select { width: 100%; padding: 0.65rem; border: 1px solid #ccc; border-radius: 6px; font-size: 1rem; }
+  textarea { min-height: 90px; resize: vertical; }
+  .checkbox-group { display: flex; flex-direction: column; gap: 0.5rem; }
+  .checkbox-group label { font-weight: 400; font-size: 0.95rem; cursor: pointer; display: flex; align-items: flex-start; gap: 0.5rem; }
+  .checkbox-group input { margin-top: 0.15rem; flex-shrink: 0; }
+
+  /* Стили вариантов дизайна */
+  .styles-intro { margin-bottom: 1rem; font-size: 0.9rem; color: #555; }
+  .style-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; margin-top: 0.75rem; }
+  .style-card { border: 2px solid #e0e0e0; border-radius: 12px; padding: 1rem; text-align: center; cursor: pointer; transition: all 0.2s; background: #fff; position: relative; }
+  .style-card input { display: none; }
+  .style-card input:checked ~ .card-content { border-color: #1a1a1a; background: #f5f5f5; box-shadow: 0 6px 16px rgba(0,0,0,0.12); }
+  .style-card input:checked ~ .card-content::after { content: '✔ выбран'; position: absolute; top: 8px; right: 10px; background: #1a1a1a; color: #fff; font-size: 0.7rem; padding: 2px 8px; border-radius: 12px; }
+  .style-swatch { width: 56px; height: 56px; border-radius: 10px; margin: 0 auto 0.6rem; border: 1px solid rgba(0,0,0,0.15); }
+  .swatch-white { background: #ffffff; }
+  .swatch-black { background: #0a0a0a; }
+  .swatch-yellow { background: #ffff00; }
+  .swatch-beige { background: #fdfcf7; }
+  .swatch-offwhite { background: #f9f9f7; }
+  .style-name { font-weight: 800; font-size: 0.95rem; margin-bottom: 0.25rem; }
+  .style-desc { font-size: 0.78rem; color: #666; line-height: 1.3; }
+
+  /* Кнопка */
+  button { background: #1a1a1a; color: #fff; border: none; padding: 1rem 2rem; font-size: 1rem; border-radius: 8px; cursor: pointer; width: 100%; margin-top: 1.5rem; font-weight: 600; }
+  button:hover { background: #333; }
+  button:active { transform: scale(0.98); }
+
+  /* Результат */
+  .result { margin-top: 2rem; padding: 1.25rem; background: #f0f0f0; border-radius: 10px; border-left: 4px solid #1a1a1a; display: none; }
+  .result h3 { margin-top: 0; font-size: 1.1rem; }
+  .result p { margin: 0.4rem 0; font-size: 0.95rem; }
+  .result .badge { display: inline-block; background: #1a1a1a; color: #fff; padding: 2px 10px; border-radius: 20px; font-size: 0.8rem; margin-right: 0.5rem; margin-bottom: 0.5rem; }
+
+  /* CSS-переменные по стилям (справочник) */
+  .vars-box { margin-top: 3rem; border: 1px solid #ddd; border-radius: 10px; overflow: hidden; }
+  .vars-box h3 { margin: 0; background: #eaeaea; padding: 0.75rem; font-size: 1rem; border-bottom: 1px solid #ddd; cursor: pointer; }
+  .vars-content { padding: 1rem; display: none; font-size: 0.85rem; }
+  .vars-content.open { display: block; }
+  pre { background: #f8f8f8; padding: 0.75rem; border-radius: 6px; overflow-x: auto; font-size: 0.8rem; line-height: 1.4; margin: 0.5rem 0; }
+  pre code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+
+  @media (max-width: 480px) {
+    body { padding: 0 0.75rem; margin: 1rem auto; }
+  }
+</style>
+</head>
+<body>
+
+<h1>Опросник дизайна галереи Нika Loren</h1>
+<p class="subtitle">Выберите стиль сайта, ответьте на вопросы — и я соберу макет главной страницы вашей галереи с работами из экспорта канала.</p>
+
+<form id="designForm">
+
+  <div class="section">
+    <h2>1. О вас и искусстве</h2>
+    <label>Как вы опишете своё искусство тремя словами?</label>
+    <input type="text" name="threeWords" placeholder="Например: трансформация, природа, эмоции" required>
+
+    <label>Какая серия ближе?</label>
+    <div class="checkbox-group">
+      <label><input type="checkbox" name="series" value="Портал"> «Портал» — психология, трансформация, неоновые акценты</label>
+      <label><input type="checkbox" name="series" value="Симбиоз"> «Симбиоз» — природа, экология, отношения, абстракция</label>
+      <label><input type="checkbox" name="series" value="Обе"> Обе серии наравне</label>
+    </div>
+
+    <label>Какие чувства должен вызывать сайт?</label>
+    <div class="checkbox-group">
+      <label><input type="checkbox" name="mood" value="Спокойно"> Спокойно</label>
+      <label><input type="checkbox" name="mood" value="Взволнованно"> Взволнованно</label>
+      <label><input type="checkbox" name="mood" value="Любопытно"> Любопытно</label>
+      <label><input type="checkbox" name="mood" value="Вдохновлённо"> Вдохновлённо</label>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>2. Цель сайта</h2>
+    <div class="checkbox-group">
+      <label><input type="checkbox" name="goal" value="Портфолио"> Показать портфолио работ</label>
+      <label><input type="checkbox" name="goal" value="Продажа"> Продавать картины (онлайн-магазин или запрос цены)</label>
+      <label><input type="checkbox" name="goal" value="Заказы"> Привлечь индивидуальные заказы</label>
+      <label><input type="checkbox" name="goal" value="Галерея"> Найти galerию для выставки</label>
+      <label><input type="checkbox" name="goal" value="Визитка"> Онлайн-визитная карточка</label>
+    </div>
+
+    <label>Использовать тексты описаний из вашего канала?</label>
+    <div class="checkbox-group">
+      <label><input type="checkbox" name="texts" value="Да"> Да, перенести описания работ («Пробуждение», «Первый порог», «Симбиоз» и т.д.)</label>
+      <label><input type="checkbox" name="texts" value="Коротко"> Только названия, размеры и техника без длинных текстов</label>
+    </div>
+
+    <label>Нужна ли английская версия?</label>
+    <select name="lang" required>
+      <option value="ru">Только русский</option>
+      <option value="ru-en">Русский + английский</option>
+    </select>
+  </div>
+
+  <div class="section">
+    <h2>3. Выберите стиль дизайна</h2>
+    <p class="styles-intro">Нажмите на карточку стиля — она выделится как выбранная.</p>
+    <div class="style-grid">
+      <label class="style-card">
+        <input type="radio" name="style" value="Белый куб">
+        <div class="card-content">
+          <div class="style-swatch swatch-white"></div>
+          <div class="style-name">Белый куб</div>
+          <div class="style-desc">Минимализм, белый фон, не отвлекает от работ</div>
+        </div>
+      </label>
+      <label class="style-card">
+        <input type="radio" name="style" value="Ночная галерея">
+        <div class="card-content">
+          <div class="style-swatch swatch-black"></div>
+          <div class="style-name">Ночная галерея</div>
+          <div class="style-desc">Тёмный фон, неоновые акценты, картина «светится»</div>
+        </div>
+      </label>
+      <label class="style-card">
+        <input type="radio" name="style" value="Брутализм">
+        <div class="card-content">
+          <div class="style-swatch swatch-yellow"></div>
+          <div class="style-name">Брутализм</div>
+          <div class="style-desc">Смелый, асимметричный, чёрно-жёлтый акцент</div>
+        </div>
+      </label>
+      <label class="style-card">
+        <input type="radio" name="style" value="Органика">
+        <div class="card-content">
+          <div class="style-swatch swatch-beige"></div>
+          <div class="style-name">Органика</div>
+          <div class="style-desc">Мягкие формы, пастель, природа, бежевый</div>
+        </div>
+      </label>
+      <label class="style-card">
+        <input type="radio" name="style" value="Журнал">
+        <div class="card-content">
+          <div class="style-swatch swatch-offwhite"></div>
+          <div class="style-name">Редакционный журнал</div>
+          <div class="style-desc">Истории работ, засечки, офф-белый фон</div>
+        </div>
+      </label>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>4. Дополнительно</h2>
+    <label>Комфортные сроки?</label>
+    <select name="timeline" required>
+      <option value="1 неделя">1 неделя</option>
+      <option value="2 недели">2 недели</option>
+      <option value="месяц">Месяц</option>
+    </select>
+
+    <label>Дополнительные пожелания (домен, хостинг, соцсети, контакты и т.д.):</label>
+    <textarea name="notes" placeholder="Что ещё важно для сайта…"></textarea>
+
+    <button type="submit">Отправить ответы</button>
+  </div>
+
+</form>
+
+<div class="result" id="result">
+  <h3>Ваш выбор принят</h3>
+  <div id="resBadges"></div>
+  <p id="resStyle"></p>
+  <p id="resSeries"></p>
+  <p id="resGoal"></p>
+  <p id="resNotes"></p>
+  <p><strong>Скоро я пришлю макет главной страницы галереи в выбранном стиле.</strong></p>
+</div>
+
+<div class="vars-box">
+  <h3 onclick="this.nextElementSibling.classList.toggle('open')">📋 CSS-переменные по стилям (скопировать в ваш сайт)</h3>
+  <div class="vars-content" id="vars1">
+    <strong>1. Белый куб</strong>
+    <pre><code>:root {
+  --bg: #FFFFFF;
+  --surface: #F5F5F5;
+  --text: #1A1A1A;
+  --text-muted: #666666;
+  --accent: #B55242;
+  --accent-hover: #9A4032;
+  --border: #E0E0E0;
+  --font-heading: 'Playfair Display', serif;
+  --font-body: 'Inter', sans-serif;
+  --radius: 0px;
+  --shadow: 0 2px 8px rgba(0,0,0,0.06);
+}</code></pre>
+    <strong>Шрифты:</strong>
+    <pre><code>&lt;link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet"&gt;</code></pre>
+  </div>
+
+  <div class="vars-content" id="vars2">
+    <strong>2. Ночная галерея</strong>
+    <pre><code>:root {
+  --bg: #0A0A0A;
+  --surface: #1A1A1A;
+  --text: #F0F0F0;
+  --text-muted: #A0A0A0;
+  --accent: #FF6B00;
+  --accent-hover: #E55A00;
+  --border: #333333;
+  --font-heading: 'Montserrat', sans-serif;
+  --font-body: 'Montserrat', sans-serif;
+  --radius: 8px;
+  --shadow: 0 0 20px rgba(255,107,0,0.15);
+}</code></pre>
+    <strong>Шрифты:</strong>
+    <pre><code>&lt;link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet"&gt;</code></pre>
+  </div>
+
+  <div class="vars-content" id="vars3">
+    <strong>3. Брутализм</strong>
+    <pre><code>:root {
+  --bg: #FFFF00;
+  --surface: #000000;
+  --text: #000000;
+  --text-muted: #333333;
+  --accent: #FF0000;
+  --accent-hover: #CC0000;
+  --border: #000000;
+  --font-heading: 'Oswald', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --radius: 0px;
+  --border-width: 4px;
+  --shadow: 8px 8px 0px #000000;
+}</code></pre>
+    <strong>Шрифты:</strong>
+    <pre><code>&lt;link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet"&gt;</code></pre>
+  </div>
+
+  <div class="vars-content" id="vars4">
+    <strong>4. Органика</strong>
+    <pre><code>:root {
+  --bg: #FDFCF7;
+  --surface: #F0EAD6;
+  --text: #2D3436;
+  --text-muted: #636E72;
+  --accent: #6AB04C;
+  --accent-hover: #55903D;
+  --border: #DDE6E9;
+  --font-heading: 'Poppins', sans-serif;
+  --font-body: 'Nunito', sans-serif;
+  --radius: 24px;
+  --shadow: 0 10px 30px rgba(0,0,0,0.08);
+}</code></pre>
+    <strong>Шрифты:</strong>
+    <pre><code>&lt;link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet"&gt;</code></pre>
+  </div>
+
+  <div class="vars-content" id="vars5">
+    <strong>5. Редакционный журнал</strong>
+    <pre><code>:root {
+  --bg: #F9F9F7;
+  --surface: #FFFFFF;
+  --text: #1A1A1A;
+  --text-muted: #5A5A5A;
+  --accent: #8B6B4F;
+  --accent-hover: #6F523A;
+  --border: #DDD6C9;
+  --font-heading: 'Cormorant Garamond', serif;
+  --font-body: 'Inter', sans-serif;
+  --radius: 4px;
+  --shadow: 0 4px 12px rgba(0,0,0,0.04);
+}</code></pre>
+    <strong>Шрифты:</strong>
+    <pre><code>&lt;link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400&display=swap" rel="stylesheet"&gt;</code></pre>
+  </div>
+</div>
+
+<script>
+  document.getElementById('designForm').onsubmit = function(e){
+    e.preventDefault();
+    const fd = new FormData(this);
+    const style = fd.get('style');
+    const series = fd.getAll('series').join(', ');
+    const mood = fd.getAll('mood').join(', ');
+    const goal = fd.getAll('goal').join(', ');
+    const texts = fd.getAll('texts').join(', ');
+    const lang = fd.get('lang');
+    const timeline = fd.get('timeline');
+    const notes = fd.get('notes') || '';
+
+    const resBadges = document.getElementById('resBadges');
+    resBadges.innerHTML = '';
+    [style, series, mood, goal, texts, lang, timeline].forEach(v => {
+      if (v) {
+        const b = document.createElement('span');
+        b.className = 'badge';
+        b.textContent = v;
+        resBadges.appendChild(b);
+      }
+    });
+
+    document.getElementById('resStyle').textContent = 'Стиль: ' + style;
+    document.getElementById('resSeries').textContent = 'Серия: ' + series;
+    document.getElementById('resGoal').textContent = 'Цель: ' + goal;
+    document.getElementById('resNotes').textContent = notes ? 'Пожелания: ' + notes : '';
+
+    document.getElementById('result').style.display = 'block';
+    window.scrollTo({top: document.body.scrollHeight, behavior: 'smooth'});
+  };
+</script>
+
+</body>
+</html>

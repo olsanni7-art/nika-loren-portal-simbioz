@@ -1,0 +1,1186 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ника Лорен — Современная галерея искусства</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  /* ===== СТИЛЬ: БЕЛЫЙ КУБ ===== */
+  :root {
+    --bg: #FFFFFF;
+    --surface: #F5F5F5;
+    --text: #1A1A1A;
+    --text-muted: #666666;
+    --accent: #B55242;
+    --accent-hover: #9A4032;
+    --border: #E0E0E0;
+    --font-heading: 'Playfair Display', serif;
+    --font-body: 'Inter', sans-serif;
+    --radius: 0px;
+    --shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  /* Минимальный размер зоны касания 44×44 px */
+  button, .btn-contact, .btn-outline, .btn-primary, .filter-btn, .lang-btn, .modal-close, .menu-toggle {
+    min-height: 44px;
+    min-width: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  nav a {
+    display: inline-block;
+    padding: 0.5rem 0.75rem;
+    min-height: 44px;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    line-height: 1.7;
+    min-height: 100vh;
+    font-size: 1rem;
+    overflow-x: hidden;
+  }
+
+  /* ===== Шапка ===== */
+  header {
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .header-wrap {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1.25rem 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .logo {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 1.75rem;
+    color: var(--text);
+    text-decoration: none;
+    letter-spacing: -0.5px;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .logo-dot {
+    width: 8px;
+    height: 8px;
+    background: var(--accent);
+    border-radius: 50%;
+  }
+
+  nav {
+    display: flex;
+    gap: 1.75rem;
+    align-items: center;
+  }
+
+  nav a {
+    color: var(--text);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: color 0.2s;
+  }
+
+  nav a:hover { color: var(--accent); }
+
+  .lang-switch {
+    display: flex;
+    gap: 0.25rem;
+    margin-left: 1rem;
+  }
+
+  .lang-btn {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    padding: 0.25rem 0.6rem;
+    border-radius: var(--radius);
+    font-size: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: inherit;
+  }
+
+  .lang-btn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+
+  .btn-contact {
+    background: var(--accent);
+    color: #fff;
+    padding: 0.6rem 1.25rem;
+    border-radius: var(--radius);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: background 0.2s;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+
+  .btn-contact:hover { background: var(--accent-hover); }
+
+  /* == Герой ==== */
+  .hero {
+    padding: 4rem 1.5rem 3rem;
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .hero h1 {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: clamp(2rem, 5vw, 3.25rem);
+    line-height: 1.15;
+    margin-bottom: 1.25rem;
+    letter-spacing: -0.5px;
+  }
+
+  .hero p {
+    color: var(--text-muted);
+    font-size: 1.05rem;
+    max-width: 560px;
+    margin: 0 auto 2rem;
+    font-weight: 300;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 0.75rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .btn-outline {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 0.6rem 1.25rem;
+    border-radius: var(--radius);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.9rem;
+    transition: all 0.2s;
+  }
+
+  .btn-outline:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    padding: 0.6rem 1.25rem;
+    border-radius: var(--radius);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: background 0.2s;
+  }
+
+  .btn-primary:hover { background: var(--accent-hover); }
+
+  /* == Секции серий ===== */
+  .series-section {
+    padding: 3rem 1.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .series-section:last-child { border-bottom: none; }
+
+  .series-header {
+    max-width: 1200px;
+    margin: 0 auto 2.5rem;
+    text-align: center;
+  }
+
+  .series-badge {
+    display: inline-block;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--accent);
+    font-size: 0.75rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 4px 12px;
+    border-radius: var(--radius);
+    margin-bottom: 1rem;
+  }
+
+  .series-header h2 {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+    line-height: 1.2;
+    margin-bottom: 1rem;
+  }
+
+  .series-header p {
+    color: var(--text-muted);
+    font-size: 1rem;
+    max-width: 600px;
+    margin: 0 auto;
+    font-weight: 300;
+  }
+
+  .series-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.75rem;
+  }
+
+  /* == Карточки работ ===== */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+
+  .card:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent);
+    box-shadow: var(--shadow);
+  }
+
+  .card-img-wrap {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    background: #f0f0f0;
+  }
+
+  .card-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s;
+  }
+
+  .card:hover .card-img { transform: scale(1.03); }
+
+  .card-tag {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: rgba(255,255,255,0.9);
+    color: var(--accent);
+    font-size: 0.65rem;
+    font-weight: 800;
+    padding: 3px 8px;
+    border-radius: var(--radius);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .card-info {
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .card-series {
+    font-size: 0.7rem;
+    color: var(--accent);
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    display: block;
+  }
+
+  .card-title {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: var(--text);
+    display: block;
+    line-height: 1.3;
+  }
+
+  .card-size {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-top: auto;
+  }
+
+  /* == Модальное окно — полный экран (картина) ===== */
+  .modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(26,26,26,0.5);
+    z-index: 1000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    backdrop-filter: blur(4px);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .modal.open {
+    display: flex;
+    opacity: 1;
+  }
+
+  .modal-content {
+    background: var(--bg);
+    border: none;
+    border-radius: 0;
+    max-width: 100vw;
+    width: 100vw;
+    max-height: 100vh;
+    height: 100vh;
+    overflow-y: auto;
+    position: relative;
+    padding: 2rem;
+    box-shadow: none;
+  }
+
+  .modal-close {
+    position: fixed;
+    top: 1rem;
+    right: 1rem;
+    z-index: 1001;
+    background: none;
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    font-size: 1.5rem;
+    cursor: pointer;
+    line-height: 1;
+    padding: 0.5rem;
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+  }
+
+  .modal-close:hover { color: var(--accent); border-color: var(--accent); }
+
+  .modal-img-wrap {
+    width: 100%;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin-bottom: 2rem;
+    background: #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .modal-img {
+    max-width: 90vw;
+    max-height: 75vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+  }
+
+  .modal h2 {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 1.6rem;
+    margin-bottom: 0.5rem;
+    text-align: center;
+  }
+
+  .modal .series {
+    color: var(--accent);
+    font-weight: 800;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 1rem;
+    display: block;
+    text-align: center;
+  }
+
+  .modal .details {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 1rem;
+    text-align: center;
+  }
+
+  .modal .description {
+    color: var(--text);
+    font-size: 0.95rem;
+    line-height: 1.8;
+    margin-bottom: 1.5rem;
+    white-space: pre-line;
+    text-align: center;
+  }
+
+  .modal-actions {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 1rem;
+  }
+
+  /* == Модальное окно — контактные данные ===== */
+  #contactModal .modal-content {
+    max-width: 520px;
+    width: 90vw;
+    max-height: 70vh;
+    height: auto;
+    text-align: center;
+    padding: 2.5rem 2rem;
+  }
+
+  #contactModal .modal-img-wrap { display: none; }
+
+  .contact-card {
+    border: 1px solid var(--border);
+    padding: 2rem;
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+
+  .contact-card h3 {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .contact-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+    font-size: 1rem;
+    color: var(--text);
+  }
+
+  .contact-item a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  .contact-item a:hover { text-decoration: underline; }
+
+  /* == О художнике / Визитка ===== */
+  .about {
+    max-width: 800px;
+    margin: 0 auto 4rem;
+    padding: 0 1.5rem;
+  }
+
+  .about h2 {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 1.75rem;
+    margin-bottom: 1.5rem;
+    text-align: center;
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  @media (min-width: 768px) {
+    .about-grid { grid-template-columns: 1fr 1fr; }
+  }
+
+  .about-text p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    margin-bottom: 1rem;
+  }
+
+  .about-contact {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 2rem;
+    border-radius: var(--radius);
+  }
+
+  .about-contact h3 {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+  }
+
+  .about-contact .contact-item {
+    justify-content: flex-start;
+    font-size: 0.95rem;
+  }
+
+  /* == Продажи / Заказы ===== */
+  .orders {
+    max-width: 800px;
+    margin: 0 auto 3rem;
+    padding: 0 1.5rem;
+    text-align: center;
+  }
+
+  .orders h2 {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 1.75rem;
+    margin-bottom: 1rem;
+  }
+
+  .orders p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    margin-bottom: 2rem;
+  }
+
+  /* == Подвал ===== */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 3rem 1.5rem 2rem;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+  }
+
+  footer .social {
+    margin-bottom: 1.5rem;
+  }
+
+  footer .social a {
+    color: var(--text-muted);
+    text-decoration: none;
+    margin: 0 0.75rem;
+    font-size: 1.1rem;
+    transition: color 0.2s;
+  }
+
+  footer .social a:hover { color: var(--accent); }
+
+  /* Адаптив */
+  /* ===== Гамбургер-меню для телефонов ===== */
+  .menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0.5rem;
+    z-index: 1001;
+  }
+  .menu-toggle span {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: var(--text);
+    margin: 5px 0;
+    transition: 0.3s;
+  }
+
+  @media (max-width: 768px) {
+    .menu-toggle { display: block; }
+
+    nav {
+      position: fixed;
+      inset: 0 0 0 100%;
+      background: var(--bg);
+      border-right: 1px solid var(--border);
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 2rem 1.5rem;
+      gap: 1.5rem;
+      transition: inset 0.3s ease;
+      width: 260px;
+      z-index: 1000;
+    }
+    nav.open {
+      inset: 0 0 0 0;
+    }
+    nav a {
+      font-size: 1.1rem;
+      width: 100%;
+      padding: 0.5rem 0;
+    }
+
+    .header-wrap {
+      flex-wrap: nowrap;
+      gap: 0.5rem;
+    }
+
+    .lang-switch {
+      margin-left: auto;
+      margin-top: 0;
+    }
+
+    .btn-contact {
+      width: 100%;
+      text-align: center;
+      order: 3;
+    }
+
+    .menu-toggle {
+      order: 2;
+    }
+
+    .series-section {
+      padding: 2rem 1rem;
+    }
+
+    .series-grid {
+      gap: 1rem;
+    }
+
+    .card-img-wrap {
+      aspect-ratio: 4 / 5;
+    }
+
+    .modal-content {
+      padding: 1.5rem;
+      margin: 1rem;
+      width: calc(100vw - 2rem);
+    }
+    .modal h2 {
+      font-size: 1.3rem;
+    }
+    .modal-img {
+      max-width: 85vw;
+      max-height: 60vh;
+    }
+
+    .hero {
+      padding: 2.5rem 1rem 2rem;
+    }
+
+    .about {
+      padding: 0 1rem;
+    }
+
+    .orders {
+      padding: 0 1rem;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .logo { font-size: 1.4rem; }
+    .hero h1 { font-size: clamp(1.75rem, 10vw, 2.5rem); }
+    .card { margin-bottom: 0.5rem; }
+    .contact-item { font-size: 0.9rem; }
+  }
+
+  .hide { display: none !important; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-wrap">
+    <a href="#" class="logo">
+      <div class="logo-dot"></div>
+      Ника Лорен
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Открыть меню" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <nav>
+      <a href="#catalog" data-ru="Каталог" data-en="Catalog">Каталог</a>
+      <a href="#about" data-ru="О художнике" data-en="About">О художнике</a>
+      <a href="#orders" data-ru="Заказы" data-en="Commissions">Заказы</a>
+      <div class="lang-switch">
+        <button class="lang-btn active" data-lang="ru">RU</button>
+        <button class="lang-btn" data-lang="en">EN</button>
+      </div>
+    </nav>
+    <button class="btn-contact" id="openContact" data-ru="Купить работу" data-en="Buy artwork">Купить работу</button>
+  </div>
+</header>
+
+<section class="hero">
+  <h1 data-ru="Психологические состояния поиска выхода" data-en="Psychological states of searching for a way out">Психологические состояния поиска выхода</h1>
+  <p data-ru="Современное абстрактное искусство:acryl, коллаж, масляная пастель, смешанная техника. Серии «Портал» и «Симбиоз»." data-en="Contemporary abstract art: acrylic, collage, oil pastel, mixed media. Series «Portal» and «Symbiosis».">Современное абстрактное искусство: акрил, коллаж, масляная пастель, смешанная техника. Серии «Портал» и «Симбиоз».</p>
+  <div class="hero-actions">
+    <a href="#catalog" class="btn-outline" data-ru="Каталог работ" data-en="Catalog">Каталог работ</a>
+    <button class="btn-primary" id="openContactHero" data-ru="Индивидуальный заказ" data-en="Commission artwork">Индивидуальный заказ</button>
+  </div>
+</section>
+
+<!-- ===== СЕКЦИЯ: КАТАЛОГ ===== -->
+<section id="catalog" class="series-section">
+  <div class="series-header">
+    <span class="series-badge" data-ru="Каталог работ" data-en="Catalog of works">Каталог работ</span>
+    <h2 data-ru="Все картины" data-en="All works">Все картины</h2>
+    <p data-ru="Современное абстрактное искусство:acryl, коллаж, масляная пастель, смешанная техника. Серии «Портал» и «Симбиоз»." data-en="Contemporary abstract art: acrylic, collage, oil pastel, mixed media. Series «Portal» and «Symbiosis».">Современное абстрактное искусство: акрил, коллаж, масляная пастель, смешанная техника.</p>
+  </div>
+
+  <div class="filters">
+    <button class="filter-btn active" data-filter="all" data-ru="Все работы" data-en="All works">Все работы</button>
+    <button class="filter-btn" data-filter="Портал" data-ru="Серия «Портал»" data-en="Series «Portal»">Серия «Портал»</button>
+    <button class="filter-btn" data-filter="Симбиоз" data-ru="Серия «Симбиоз»" data-en="Series «Symbiosis»">Серия «Симбиоз»</button>
+  </div>
+
+  <div class="series-grid">
+    <!-- Портал 1 — Пробуждение -->
+    <article class="card" data-series="Портал" data-img="photos/photo_8_0.jpg">
+      <div class="card-img-wrap">
+        <img class="card-img" src="photos/photo_8_0.jpg" alt="Пробуждение">
+        <span class="card-tag">Серия «Портал»</span>
+      </div>
+      <div class="card-info">
+        <span class="card-series">Серия «Портал»</span>
+        <span class="card-title">«Пробуждение»</span>
+        <span class="card-size">40 × 40 см · акрил, масло, коллаж, масляная пастель, малярный скотч</span>
+      </div>
+    </article>
+
+    <!-- Портал 2 — Первый порог -->
+    <article class="card" data-series="Портал" data-img="photos/photo_9_0.jpg">
+      <div class="card-img-wrap">
+        <img class="card-img" src="photos/photo_9_0.jpg" alt="Первый порог">
+        <span class="card-tag">Серия «Портал»</span>
+      </div>
+      <div class="card-info">
+        <span class="card-series">Серия «Портал»</span>
+        <span class="card-title">«Первый порог»</span>
+        <span class="card-size">40 × 40 см · смешанная техника на картоне</span>
+      </div>
+    </article>
+
+    <!-- Портал 3 — Лабиринты памяти -->
+    <article class="card" data-series="Портал" data-img="photos/photo_12_0.jpg">
+      <div class="card-img-wrap">
+        <img class="card-img" src="photos/photo_12_0.jpg" alt="Лабиринты памяти">
+        <span class="card-tag">Серия «Портал»</span>
+      </div>
+      <div class="card-info">
+        <span class="card-series">Серия «Портал»</span>
+        <span class="card-title">«Лабиринты памяти»</span>
+        <span class="card-size">смешанная техника на картоне</span>
+      </div>
+    </article>
+
+    <!-- Портал 4 — Напряжённый поиск -->
+    <article class="card" data-series="Портал" data-img="photos/photo_14_0.jpg">
+      <div class="card-img-wrap">
+        <img class="card-img" src="photos/photo_14_0.jpg" alt="Напряжённый поиск">
+        <span class="card-tag">Серия «Портал»</span>
+      </div>
+      <div class="card-info">
+        <span class="card-series">Серия «Портал»</span>
+        <span class="card-title">«Напряжённый поиск (Развязывание узла)»</span>
+        <span class="card-size">48 × 32,5 см · акрил, смешанная техника на холсте</span>
+      </div>
+    </article>
+
+    <!-- Портал 5 — Проход в иной мир -->
+    <article class="card" data-series="Портал" data-img="photos/photo_16_0.jpg">
+      <div class="card-img-wrap">
+        <img class="card-img" src="photos/photo_16_0.jpg" alt="Проход в иной мир">
+        <span class="card-tag">Серия «Портал»</span>
+      </div>
+      <div class="card-info">
+        <span class="card-series">Серия «Портал»</span>
+        <span class="card-title">«Проход в иной мир»</span>
+        <span class="card-size">смешанная техника</span>
+      </div>
+    </article>
+
+    <!-- Симбиоз 1 -->
+    <article class="card" data-series="Симбиоз" data-img="photos/photo_17_0.jpg">
+      <div class="card-img-wrap">
+        <img class="card-img" src="photos/photo_17_0.jpg" alt="Симбиоз">
+        <span class="card-tag">Серия «Симбиоз»</span>
+      </div>
+      <div class="card-info">
+        <span class="card-series">Серия «Симбиоз»</span>
+        <span class="card-title">«Симбиоз»</span>
+        <span class="card-size">62 × 42 см · акрил на бумаге</span>
+      </div>
+    </article>
+
+    <!-- Симбиоз 2 -->
+    <article class="card" data-series="Симбиоз" data-img="photos/photo_18_0.jpg">
+      <div class="card-img-wrap">
+        <img class="card-img" src="photos/photo_18_0.jpg" alt="Симбиоз-2">
+        <span class="card-tag">Серия «Симбиоз»</span>
+      </div>
+      <div class="card-info">
+        <span class="card-series">Серия «Симбиоз»</span>
+        <span class="card-title">«Симбиоз-2»</span>
+        <span class="card-size">62 × 42 см · акрил, абстракция</span>
+      </div>
+    </article>
+
+    <!-- Симбиоз 3 (хочется к небу) -->
+    <article class="card" data-series="Симбиоз" data-img="photos/photo_19_0.jpg">
+      <div class="card-img-wrap">
+        <img class="card-img" src="photos/photo_19_0.jpg" alt="Симбиоз-3">
+        <span class="card-tag">Серия «Симбиоз»</span>
+      </div>
+      <div class="card-info">
+        <span class="card-series">Серия «Симбиоз»</span>
+        <span class="card-title">«Симбиоз-3» (хочется к небу)</span>
+        <span class="card-size">62 × 42 см · акрил, пастель, акриловый фломастер</span>
+      </div>
+    </article>
+
+    <!-- Симбиоз 6 -->
+    <article class="card" data-series="Симбиоз" data-img="photos/photo_23_0.jpg">
+      <div class="card-img-wrap">
+        <img class="card-img" src="photos/photo_23_0.jpg" alt="Симбиоз-6">
+        <span class="card-tag">Серия «Симбиоз»</span>
+      </div>
+      <div class="card-info">
+        <span class="card-series">Серия «Симбиоз»</span>
+        <span class="card-title">«Симбиоз-6»</span>
+        <span class="card-size">52 × 50 см · бумага, оргалит, смешанная техника</span>
+      </div>
+    </article>
+
+    <!-- Симбиоз 8 -->
+    <article class="card" data-series="Симбиоз" data-img="photos/photo_25_0.jpg">
+      <div class="card-img-wrap">
+        <img class="card-img" src="photos/photo_25_0.jpg" alt="Симбиоз-8">
+        <span class="card-tag">Серия «Симбиоз»</span>
+      </div>
+      <div class="card-info">
+        <span class="card-series">Серия «Симбиоз»</span>
+        <span class="card-title">«Симбиоз-8»</span>
+        <span class="card-size">32,5 × 37,5 см · картон, акрил, фломастер</span>
+      </div>
+    </article>
+
+    <!-- Симбиоз 9 -->
+    <article class="card" data-series="Симбиоз" data-img="photos/photo_26_0.jpg">
+      <div class="card-img-wrap">
+        <img class="card-img" src="photos/photo_26_0.jpg" alt="Симбиоз-9">
+        <span class="card-tag">Серия «Симбиоз»</span>
+      </div>
+      <div class="card-info">
+        <span class="card-series">Серия «Симбиоз»</span>
+        <span class="card-title">«Симбиоз-9»</span>
+        <span class="card-size">35 × 25 см · бумага, акрил, фломастер, оттиск</span>
+      </div>
+    </article>
+
+    <!-- Симбиоз 10 -->
+    <article class="card" data-series="Симбиоз" data-img="photos/photo_27_0.jpg">
+      <div class="card-img-wrap">
+        <img class="card-img" src="photos/photo_27_0.jpg" alt="Симбиоз-10">
+        <span class="card-tag">Серия «Симбиоз»</span>
+      </div>
+      <div class="card-info">
+        <span class="card-series">Серия «Симбиоз»</span>
+        <span class="card-title">«Симбиоз-10»</span>
+        <span class="card-size">32,5 × 37,5 см · акрил, абстракция</span>
+      </div>
+    </article>
+
+    <!-- Симбиоз 11 -->
+    <article class="card" data-series="Симбиоз" data-img="photos/photo_28_0.jpg">
+      <div class="card-img-wrap">
+        <img class="card-img" src="photos/photo_28_0.jpg" alt="Симбиоз-11">
+        <span class="card-tag">Серия «Симбиоз»</span>
+      </div>
+      <div class="card-info">
+        <span class="card-series">Серия «Симбиоз»</span>
+        <span class="card-title">«Симбиоз-11»</span>
+        <span class="card-size">32,5 × 37,5 см · акрил, абстракция</span>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- Модальное окно — полный экран (картина) -->
+<div class="modal" id="modal">
+  <button class="modal-close" id="modalClose" data-ru="Закрыть" data-en="Close">&times;</button>
+  <div class="modal-content">
+    <div class="modal-img-wrap">
+      <img class="modal-img" id="modalImg" src="" alt="">
+    </div>
+    <h2 id="modalTitle">Название работы</h2>
+    <span class="series" id="modalSeries">Серия</span>
+    <div class="details" id="modalDetails">Размер · техника</div>
+    <div class="description" id="modalDescription">Описание работы.</div>
+    <div class="modal-actions">
+      <a href="mailto:olsanni7@gmail.com?subject=Запрос%20цены:%20Работа" class="btn-primary" data-ru="Узнать цену" data-en="Ask price">Узнать цену</a>
+      <button class="btn-outline" id="modalClose2" data-ru="Закрыть" data-en="Close">Закрыть</button>
+    </div>
+  </div>
+</div>
+
+<!-- Модальное окно — контактные данные -->
+<div class="modal" id="contactModal">
+  <button class="modal-close" id="contactModalClose" data-ru="Закрыть" data-en="Close">&times;</button>
+  <div class="modal-content">
+    <div class="contact-card">
+      <h3 data-ru="Контактные данные" data-en="Contact details">Контактные данные</h3>
+      <div class="contact-item">
+        <span>📞</span>
+        <a href="tel:+79211852803">+7 921 18528 03</a>
+      </div>
+      <div class="contact-item">
+        <span>✉️</span>
+        <a href="mailto:olsanni7@gmail.com">olsanni7@gmail.com</a>
+      </div>
+      <div class="contact-item">
+        <span>💬</span>
+        <a href="https://t.me/nikaloren" target="_blank">Telegram: t.me/nikaloren</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section id="about" class="about">
+  <h2 data-ru="О художнике" data-en="About the artist">О художнике</h2>
+  <div class="about-grid">
+    <div class="about-text">
+      <p data-ru="Ника Лорен — современный художник, исследующий психологические состояния человека через абстрактную живопись. Работает акрилом, маслом, коллажированием, масляной пастелью и малярным скотчем, создавая текстурные слои, пульсирующие трансформационной энергией." data-en="Nika Loren is a contemporary artist exploring human psychological states through abstract painting. She works with acrylic, oil, collage, oil pastel and masking tape, creating textural layers pulsating with transformative energy.">Ника Лорен — современный художник, исследующий психологические состояния человека через абстрактную живопись.</p>
+      <p data-ru="Серия «Портал» посвящена эмоциональным метаморфозам и психологическим порталам — моментам, когда привычное начинает трескаться, открывая путь к новому эмоциональному пространству." data-en="The «Portal» series is devoted to emotional metamorphoses and psychological portals — moments when the familiar begins to crack, opening a path to a new emotional space.">Серия «Портал» посвящена эмоциональным метаморфозам.</p>
+      <p data-ru="Серия «Симбиоз» изображает хрупкую экосистему природы, где зелёные и синие тона отражают жизненную силу под угрозой загрязнения, а яркие цветы — надежду на восстановление." data-en="The «Symbiosis» series depicts a fragile natural ecosystem where green and blue tones reflect the vitality of nature under threat of pollution, while bright flowers symbolize hope for restoration.">Серия «Симбиоз» изображает хрупкую экосистему природы.</p>
+    </div>
+    <div class="about-contact">
+      <h3 data-ru="Контакты" data-en="Contact">Контакты</h3>
+      <div class="contact-item">
+        <strong data-ru="Телефон:" data-en="Phone:">Телефон:</strong>
+        <a href="tel:+79211852803">+7 921 18528 03</a>
+      </div>
+      <div class="contact-item">
+        <strong data-ru="Email:" data-en="Email:">Email:</strong>
+        <a href="mailto:olsanni7@gmail.com">olsanni7@gmail.com</a>
+      </div>
+      <div class="contact-item">
+        <strong data-ru="Telegram:" data-en="Telegram:">Telegram:</strong>
+        <a href="https://t.me/nikaloren" target="_blank">t.me/nikaloren</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="orders" class="orders">
+  <h2 data-ru="Заказы и покупка" data-en="Orders & Purchase">Заказы и покупка</h2>
+  <p data-ru="Все работы серий «Портал» и «Симбиоз» доступны для приобретения. Также возможно создание картины по индивидуальному заказу под ваш интерьер и запрос." data-en="All works from the «Portal» and «Symbiosis» series are available for purchase. Custom commissions for your interior are also possible upon request.">Все работы серий «Портал» и «Симбиоз» доступны для приобретения.</p>
+  <button class="btn-primary" id="openContactOrders" data-ru="Обсудить заказ" data-en="Discuss commission">Обсудить заказ</button>
+</section>
+
+<footer id="contact">
+  <div class="social">
+    <a href="https://t.me/nikaloren" target="_blank">Telegram</a>
+    <a href="mailto:olsanni7@gmail.com">Email</a>
+  </div>
+  <p>© 2026 Ника Лорен. Contemporary Art Gallery.</p>
+</footer>
+
+<script>
+  const cards = document.querySelectorAll('.card');
+  const modal = document.getElementById('modal');
+  const modalClose = document.getElementById('modalClose');
+  const modalClose2 = document.getElementById('modalClose2');
+
+  const workData = {
+    'Пробуждение': {
+      series: 'Серия «Портал»',
+      details: '40 × 40 см · акрил, масло, коллаж, масляная пастель, малярный скотч',
+      desc: '«Пробуждение». 40 × 40. Серия «Портал» — это сияющие врата эмоциональной метаморфозы: тёплые, переливающиеся оттенки манят, как пороги к освобождению, отражая мои корни в психотерапии, где люди преодолевают кризисы к возрождению. Работаю акрилом, маслом, коллажированием, масляной пастелью и малярным скотчем, создавая текстурные слои, пульсирующие трансформационной энергией.'
+    },
+    'Первый порог': {
+      series: 'Серия «Портал»',
+      details: '40 × 40 см · смешанная техника на картоне (акрил, коллаж, масляная пастель, малярный скотч)',
+      desc: 'Серия «Портал». Название «Первый порог» или «Треск привычного». Плотная сетка слоёв зелёных, чёрных и неоновых акцентов раскрывается во мерцающий внутренний проход, где тёплые оранжевые и фиолетовые мазки пульсируют, словно закодированные сигналы. Работа намекает на психологический портал, а не на буквальное пространство: следы движения, фрагменты узоров и прерванные линии передают напряжение между заточением и желанием шагнуть в свет.'
+    },
+    'Лабиринты памяти': {
+      series: 'Серия «Портал»',
+      details: 'смешанная техника на картоне (акрил, коллаж, масляная пастель, малярный скотч)',
+      desc: 'Серия «Портал». «Лабиринты памяти». Плотно наслаивающиеся фрагменты домов, башен и полосатых плоскостей образуют город, превращённый в яркий лабиринт. Сквозь ритм окон, крыш и цветовых блоков проступает ощущение поиска выхода: зритель блуждает по этим кварталам, словно по собственной внутренней карте.'
+    },
+    'Напряжённый поиск (Развязывание узла)': {
+      series: 'Серия «Портал»',
+      details: '48 × 32,5 см · акрил, смешанная техника на холсте',
+      desc: 'Портал: Напряжённый поиск (Развязывание узла). Переплетающийся черный узел в центре полотна пульсирует напряжением, окруженный ритмичными линиями и коллажным фоном в синих, зелёных тонах с вспышками красного и оранжевого. Композиция передаёт кульминацию поиска — момент, когда хаос мыслей начинает распускаться, открывая портал к эмоциональному свету.'
+    },
+    'Проход в иной мир': {
+      series: 'Серия «Портал»',
+      details: 'смешанная техника',
+      desc: 'Портал: «Проход в иной мир». В центре полотна зияет мистический портал — раскалённый оранжевый вихрь с искрами, разрывающий грань между мирами. Из него выходит пара: мужчина в красном плаще и чёрной шляпе нежно обнимает свою спутницу в зелёном, её силуэт прильнул к нему в миг перехода.'
+    },
+    'Симбиоз': {
+      series: 'Серия «Симбиоз»',
+      details: '62 × 42 см · акрил на бумаге (картоне)',
+      desc: 'Серия «Симбиоз». Извивающиеся стебли и листья символизируют хрупкую экосистему, где зелёные и синие тона отражают жизненную силу природы под угрозой загрязнения, а яркие цветы — надежду на восстановление. Растения переплетаются, как корни в лесу, напоминая о взаимосвязи всех элементов биосферы.'
+    },
+    'Симбиоз-2': {
+      series: 'Серия «Симбиоз»',
+      details: '62 × 42 см · акрил, абстракция',
+      desc: 'Симбиоз-2. 62 × 42. Абстракция. Акрил.'
+    },
+    'Симбиоз-3 (хочется к небу)': {
+      series: 'Серия «Симбиоз»',
+      details: '62 × 42 см · акрил, пастель, акриловый фломастер на бумаге',
+      desc: 'Серия «Симбиоз», хочется к небу. 62 × 42 см. Абстракция. Смешанная техника: акрил, пастель, акриловый фломастер на бумаге.'
+    },
+    'Симбиоз-6': {
+      series: 'Серия «Симбиоз»',
+      details: '52 × 50 см · бумага, оргалит, смешанная техника',
+      desc: 'Серия: «Симбиоз-6». 52 × 50 см. Бумага. Оргалит. Смешанная техника в абстрактном стиле.'
+    },
+    'Симбиоз-8': {
+      series: 'Серия «Симбиоз»',
+      details: '32,5 × 37,5 см · картон, акрил, фломастер',
+      desc: 'Симбиоз-8. 32,5 × 37,5 см. Абстракция. Картон. Смешанная техника: акрил, фломастер.'
+    },
+    'Симбиоз-9': {
+      series: 'Серия «Симбиоз»',
+      details: '35 × 25 см · бумага, акрил, фломастер, оттиск',
+      desc: '«Симбиоз-9». Абстракция на бумаге. Акрил, фломастер, оттиск. 35 × 25 см.'
+    },
+    'Симбиоз-10': {
+      series: 'Серия «Симбиоз»',
+      details: '32,5 × 37,5 см · акрил, абстракция',
+      desc: '«Симбиоз-10». 32,5 × 37,5 см. Абстракция. Акрил.'
+    },
+    'Симбиоз-11': {
+      series: 'Серия «Симбиоз»',
+      details: '32,5 × 37,5 см · акрил, абстракция',
+      desc: '«Симбиоз-11». 32,5 × 37,5 см. Абстракция. Акрил.'
+    }
+  };
+
+  cards.forEach(card => {
+    card.addEventListener('click', () => {
+      const titleEl = card.querySelector('.card-title');
+      const imgEl = card.querySelector('.card-img');
+      const title = titleEl.textContent.replace(/«|»/g, '');
+      const data = workData[title] || { series: card.dataset.series, details: '', desc: '' };
+
+      document.getElementById('modalTitle').textContent = titleEl.textContent;
+      document.getElementById('modalSeries').textContent = data.series;
+      document.getElementById('modalDetails').textContent = data.details;
+      document.getElementById('modalDescription').textContent = data.desc;
+      document.getElementById('modalImg').src = imgEl.src;
+      document.getElementById('modalImg').alt = titleEl.textContent;
+
+      modal.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    });
+  });
+
+  function closeModal() {
+    modal.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  modalClose.addEventListener('click', closeModal);
+  modalClose2.addEventListener('click', closeModal);
+  modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+
+  /* ===== Модалка контактов ===== */
+  const contactModal = document.getElementById('contactModal');
+  const contactModalClose = document.getElementById('contactModalClose');
+
+  function openContactModal() {
+    contactModal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeContactModal() {
+    contactModal.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  document.getElementById('openContact').addEventListener('click', openContactModal);
+  document.getElementById('openContactHero').addEventListener('click', openContactModal);
+  document.getElementById('openContactOrders').addEventListener('click', openContactModal);
+
+  contactModalClose.addEventListener('click', closeContactModal);
+  contactModal.addEventListener('click', (e) => { if (e.target === contactModal) closeContactModal(); });
+
+  /* ===== Переключатель языка RU/EN ===== */
+  const langBtns = document.querySelectorAll('.lang-btn');
+  const translatable = document.querySelectorAll('[data-ru]');
+
+  function setLang(lang) {
+    langBtns.forEach(b => {
+      b.classList.toggle('active', b.dataset.lang === lang);
+    });
+    translatable.forEach(el => {
+      const val = el.dataset[lang];
+      if (val) {
+        if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
+          el.placeholder = val;
+        } else {
+          el.textContent = val;
+        }
+      }
+    });
+    document.documentElement.lang = lang;
+    document.title = lang === 'en' ? 'Nika Loren — Contemporary Art Gallery' : 'Ника Лорен — Современная галерея искусства';
+  }
+
+  langBtns.forEach(btn => {
+    btn.addEventListener('click', () => setLang(btn.dataset.lang));
+  });
+
+  /* ===== Гамбургер-меню ===== */
+  const menuToggle = document.getElementById('menuToggle');
+  const nav = document.querySelector('nav');
+
+  menuToggle.addEventListener('click', () => {
+    const isOpen = nav.classList.toggle('open');
+    menuToggle.setAttribute('aria-expanded', isOpen);
+  });
+
+  // Закрыть меню при клике на ссылку
+  document.querySelectorAll('nav a').forEach(link => {
+    link.addEventListener('click', () => {
+      nav.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+    });
+  });
+</script>
+
+</body>
+</html>
