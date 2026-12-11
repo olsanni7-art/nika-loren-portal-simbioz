@@ -4,12 +4,7 @@
 - **Name:** nika-loren-portal-simbioz
 - **Owner:** olsanni7-art
 - **URL:** https://github.com/olsanni7-art/nika-loren-portal-simbioz
-- **Access:** Private (protected by PAT)
-
-## Authentication
-- **Type:** Personal Access Token (Classic) with `repo` scope
-- **Usage:** Git over HTTPS authentication for this repository
-- **⚠️ SECURITY:** Token stored securely. Generate new token at https://github.com/settings/tokens if needed
+- **Access:** Private
 
 ## Project Structure
 - `build_presentation.py` - Main script to generate PowerPoint presentation from Telegram export
@@ -49,18 +44,7 @@ git commit -m "description"
 git push origin main
 ```
 
-## Token Renewal
-If token expires or needs regeneration:
-1. Go to: https://github.com/settings/tokens
-2. Generate new token with `repo` scope
-3. Update remote URL:
-   ```bash
-   git remote set-url origin https://NEW_TOKEN@github.com/olsanni7-art/nika-loren-portal-simbioz.git
-   git push -u origin main
-   ```
-
 ## Last Updated
 - Repository created: December 11, 2026
 - Git init + first commit: Done
 - GitHub push: Successful
-- Token generated: Successfully authenticated
